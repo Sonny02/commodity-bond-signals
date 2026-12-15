@@ -1,15 +1,15 @@
 {
   "as_of_date": "2026-12-14",
-  "generated_utc": "2026-12-15 03:05 UTC",
+  "generated_utc": "2026-12-15 03:38 UTC",
   "source_mode": "LIVE_PIPELINE",
   "components": {
     "z_bdi": 1.19,
-    "z_copper_gold": -0.41,
+    "z_copper_gold": -0.43,
     "z_crack": -0.0,
-    "z_crude": 0.38,
-    "z_rbob": -0.13,
+    "z_crude": 0.37,
+    "z_rbob": -0.14,
     "z_freight": 0.0,
-    "z_grains": 1.09,
+    "z_grains": 1.11,
     "z_pork": -2.37
   },
   "gates": {
@@ -31,21 +31,21 @@
   },
   "base_effect_sim": {
     "brent": {
-      "spot": 84.66,
+      "spot": 84.51,
       "base_0m": 60.56,
       "base_1m": 66.52,
       "base_3m": 103.14,
       "base_6m": 83.17
     },
     "rbob": {
-      "spot": 2.35,
+      "spot": 2.34,
       "base_0m": 1.73,
       "base_1m": 1.83,
       "base_3m": 3.04,
       "base_6m": 2.95
     },
     "grains": {
-      "spot": 86.34,
+      "spot": 86.46,
       "base_0m": 79.14,
       "base_1m": 76.03,
       "base_3m": 85.67,
