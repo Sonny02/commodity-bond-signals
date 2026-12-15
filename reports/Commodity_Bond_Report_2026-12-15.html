@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commodity-to-Bond Desk Report — 2026-12-15</title>
+</head>
+<body style="margin:0;padding:20px;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1e293b;">
+  <div style="max-width:860px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,0.08);border:1px solid #e2e8f0;">
+    <div style="background:linear-gradient(135deg,#0f172a 0%,#92400e 100%);color:#ffffff;padding:24px 28px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:#cbd5e1;margin-bottom:6px;">
+        Commodity-to-Fixed-Income Quantamental Signal Engine &bull; 2026-12-15 (2026-12-15 03:00 UTC) &bull; SAMPLE_BASELINE
+      </div>
+      <h1 style="margin:0;font-size:22px;font-weight:700;">
+        Cost-Push Stagflation Shock | 供给冲击型滞胀
+      </h1>
+      <div style="margin-top:8px;font-size:13px;color:#e2e8f0;">
+        Dual-Gate Conviction: <strong>TACTICAL / WATCHLIST (12d)</strong> &bull;
+        Primary Curve Posture: <strong>Bear Steepener (5s30s) + Cut 10Y-30Y Nominal + Long TIPS</strong>
+      </div>
+      <a href='https://sonny02.github.io/commodity-bond-signals/' style='display:inline-block;margin-top:10px;background:#0284c7;color:#ffffff;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;'>Open Interactive Live Dashboard &rarr;</a>
+    </div>
+
+    <div style="padding:24px 28px;">
+      <!-- KPI Strip -->
+      <table style="width:100%;border-collapse:separate;border-spacing:8px;margin-bottom:18px;">
+        <tr>
+          <td style="width:25%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;">
+            <div style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">I_Demand</div>
+            <div style="font-size:20px;font-weight:700;color:#0f172a;margin-top:4px;">-0.71σ</div>
+          </td>
+          <td style="width:25%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;">
+            <div style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">I_CostPush</div>
+            <div style="font-size:20px;font-weight:700;color:#0f172a;margin-top:4px;">+1.13σ</div>
+          </td>
+          <td style="width:25%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;">
+            <div style="font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;">Stagflation Spread</div>
+            <div style="font-size:20px;font-weight:700;color:#0f172a;margin-top:4px;">+1.84σ</div>
+          </td>
+          <td style="width:25%;background:#fef3c7;border:1px solid #d97706;border-radius:8px;padding:12px;">
+            <div style="font-size:11px;text-transform:uppercase;color:#78350f;font-weight:700;">Persistence / Gate</div>
+            <div style="font-size:16px;font-weight:700;color:#78350f;margin-top:4px;">12d &bull; TACTICAL_WATCHLIST</div>
+          </td>
+        </tr>
+      </table>
+
+      
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:14px 18px;margin-bottom:24px;font-size:13px;color:#475569;">
+          <strong>Deterministic Mode:</strong> Pure quantitative telemetry from FRED, Yahoo Finance, and <code>manual_physical_inputs.csv</code>. No LLM synthesis or price forecasts were generated.
+        </div>
+        
+
+      <!-- Horizon Trade Matrix -->
+      <h2 style="margin:0 0 10px 0;font-size:17px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">
+        Horizon-Segmented Fixed-Income Trade Matrix (T1–T4)
+      </h2>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px;">
+        <thead>
+          <tr style="background:#0f172a;color:#ffffff;text-align:left;">
+            <th style="padding:9px 10px;">Horizon</th>
+            <th style="padding:9px 10px;">Lead-Lag</th>
+            <th style="padding:9px 10px;">Drivers</th>
+            <th style="padding:9px 10px;">Live Desk Signal</th>
+            <th style="padding:9px 10px;">Expression</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a;">T1: Pre-CPI (2–6W)</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">2–4 Weeks</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#334155;font-size:12.5px;">RBOB Gas, Brent Spot, China Hog</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">LONG 2Y TIPS Breakevens (RBOB +1M YoY +22.9%)</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#0369a1;font-weight:600;font-size:12.5px;">2Y TIPS Breakevens / CPI Swaps</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a;">T2: Policy Path (1–3M)</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">1–2 Quarters</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#334155;font-size:12.5px;">WCI/SCFI Freight, Crude Spread, Crack</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">NEUTRAL — Monitor WCI Freight Z</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#0369a1;font-weight:600;font-size:12.5px;">SOFR Futures / 2Y UST / 2s10s</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a;">T3: Curve &amp; Credit (3–9M)</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">3–9 Months</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#334155;font-size:12.5px;">BDI, Cu/Au, CBOT Corn &amp; Soy</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">Bear Steepener (5s30s) + Cut 10Y-30Y Nominal + Long TIPS</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#0369a1;font-weight:600;font-size:12.5px;">UST 5s30s / HY Energy / EM RV</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a;">T4: China CGB (6–12M)</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">8–12 Months</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#334155;font-size:12.5px;">China Breeding Sow YoY, Hog-Grain</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">LONG 10Y/30Y CGB (Sow YoY +1.8% caps CPI 8–12M out)</td>
+          <td style="padding:10px;border-bottom:1px solid #e2e8f0;color:#0369a1;font-weight:600;font-size:12.5px;">10Y/30Y CGB Futures (T / TL)</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <!-- Kill Criteria -->
+      <h2 style="margin:0 0 10px 0;font-size:17px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">
+        Kill Criteria Circuit Breakers
+      </h2>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px;">
+        <thead>
+          <tr style="background:#0f172a;color:#ffffff;text-align:left;">
+            <th style="padding:9px 10px;">Criterion</th>
+            <th style="padding:9px 10px;text-align:center;">Status</th>
+            <th style="padding:9px 10px;">Telemetry &amp; Override Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">1. Credit / Liquidity Crisis<br><span style="font-size:11px;color:#64748b;font-weight:400;">HY OAS 1M Δ &gt;= +75 bps</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:center;"><span style='background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:4px;font-weight:700;font-size:11px;'>CLEAR</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#334155;">HY OAS 1M change is +18.0 bps (limit +75 bps).<br><span style="color:#64748b;">Flight-to-Quality overrides inflation; buy sovereign duration.</span></td>
+        </tr>
+        
+        <tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">2. Sovereign Intervention<br><span style="font-size:11px;color:#64748b;font-weight:400;">SPR / Pork Reserve / Export Ban</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:center;"><span style='background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:4px;font-weight:700;font-size:11px;'>CLEAR</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#334155;">No sovereign supply intervention active.<br><span style="color:#64748b;">Administrative break in pass-through; neutralize signal.</span></td>
+        </tr>
+        
+        <tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">3. Supercore Decoupling<br><span style="font-size:11px;color:#64748b;font-weight:400;">Supercore &gt;= 4.0% while Cost &lt; -0.5σ</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:center;"><span style='background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:4px;font-weight:700;font-size:11px;'>CLEAR</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#334155;">US Supercore Services YoY is 3.7% with Cost-Push +1.13σ.<br><span style="color:#64748b;">Sticky wages box Fed in; do NOT aggressively long 2Y UST.</span></td>
+        </tr>
+        
+        <tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">4. Contango Rejection<br><span style="font-size:11px;color:#64748b;font-weight:400;">Cost &gt;= +1.25σ &amp; Crude Spread &lt; $0</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:center;"><span style='background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:4px;font-weight:700;font-size:11px;'>CLEAR</span></td>
+          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#334155;">Cost-Push +1.13σ with Crude 1M-6M spread at $+3.35/bbl.<br><span style="color:#64748b;">No physical tightness; fade bond sell-off.</span></td>
+        </tr>
+        </tbody>
+      </table>
+
+      <!-- Physical Telemetry Z-Scores & Bond Anchors -->
+      <h2 style="margin:0 0 10px 0;font-size:17px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">
+        Physical Telemetry 3Y Z-Scores &amp; Bond Anchors
+      </h2>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;">
+        <thead>
+          <tr style="background:#0f172a;color:#ffffff;text-align:left;">
+            <th style="padding:8px 10px;">Component</th>
+            <th style="padding:8px 10px;">Factor Group</th>
+            <th style="padding:8px 10px;text-align:right;">Weight</th>
+            <th style="padding:8px 10px;text-align:right;">3Y Z-Score</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">BDI Dry Bulk</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Demand Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">40%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#0f172a;">-0.69σ</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">Copper / Gold Ratio</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Demand Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">35%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#0f172a;">-1.05σ</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">US 3-2-1 Crack Spread</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Demand Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">25%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#0f172a;">-0.27σ</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">Brent / WTI Crude</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Cost-Push Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">35%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;">+1.32σ</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">RBOB Gasoline</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Cost-Push Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">20%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;">+1.25σ</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">WCI / SCFI Container Freight</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Cost-Push Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">20%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;">+1.51σ</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">CBOT Corn + Soy Basket</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Cost-Push Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">15%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;">+1.26σ</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">China / US Hog</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12.5px;">Cost-Push Impulse</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;">10%</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#0f172a;">-0.71σ</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin-bottom:24px;font-size:13px;color:#334155;">
+        <strong>Bond Anchors:</strong>
+        UST 2Y <strong>4.18%</strong> |
+        10Y <strong>4.42%</strong> |
+        30Y <strong>4.65%</strong> |
+        2s10s <strong>+24 bps</strong> |
+        10s30s <strong>+23 bps</strong> |
+        5Y BEI <strong>2.38%</strong> |
+        5Y5Y Fwd <strong>2.30%</strong> |
+        HY OAS <strong>3.25%</strong> (1M Δ <strong>+18.0 bps</strong>) |
+        Crude 1M-6M <strong>$+3.35</strong> |
+        China Sow YoY <strong>+1.8%</strong>
+      </div>
+
+      <!-- Flat-Price Base Effect Simulator -->
+      <h2 style="margin:0 0 10px 0;font-size:17px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">
+        Flat-Price CPI YoY Base-Effect Simulator
+      </h2>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr style="background:#0f172a;color:#ffffff;text-align:left;">
+            <th style="padding:8px 10px;">Series</th>
+            <th style="padding:8px 10px;text-align:right;">Spot</th>
+            <th style="padding:8px 10px;text-align:right;">Current YoY</th>
+            <th style="padding:8px 10px;text-align:right;">+1M YoY</th>
+            <th style="padding:8px 10px;text-align:right;">+3M YoY</th>
+            <th style="padding:8px 10px;text-align:right;">+6M YoY</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">Brent Crude ($/bbl)</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;">86.50</td>
+          <td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+16.1%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+20.1%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+8.8%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+5.5%</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">RBOB Gas ($/gal)</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;">2.68</td>
+          <td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+19.1%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+22.9%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+6.3%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+8.1%</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">Grain Basket (Idx)</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;">114.00</td>
+          <td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+9.6%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+12.3%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+5.6%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#b91c1c;'>+7.0%</td>
+        </tr>
+        
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">China Hog (CNY/kg)</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;">14.70</td>
+          <td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#15803d;'>-12.5%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#15803d;'>-14.5%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#15803d;'>-7.5%</td><td style='padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;color:#15803d;'>-5.2%</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:14px 28px;font-size:12px;color:#64748b;text-align:center;">
+      Commodity-to-Bond Signal System &bull; Deterministic Python Layer (FRED + Yahoo Finance + Physical Inputs) &bull; History logged to <code>data/signal_history.json</code>
+    </div>
+  </div>
+</body>
+</html>

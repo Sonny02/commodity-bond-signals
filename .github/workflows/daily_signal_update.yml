@@ -1,0 +1,69 @@
+name: Daily Commodity-to-Bond Signal Update & Alert Check
+
+on:
+  schedule:
+    # Runs Monday-Friday at 23:30 UTC (5:30 PM CST / 6:30 PM CDT)
+    - cron: '30 23 * * 1-5'
+  push:
+    branches:
+      - main
+    paths:
+      - 'manual_physical_inputs.csv'
+      - 'commodity_bond_engine.py'
+      - 'signal_system/**'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Skip SMTP alert email & alert_state update'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-signals:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Unit Tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Run Daily Signal Engine & Alert Check (Zero LLM Calls)
+        env:
+          SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          fi
+          python commodity_bond_engine.py --mode daily $FLAGS
+
+      - name: Commit & Push Updated Signals and History
+        run: |
+          git config user.name "Commodity Bond Signal Bot"
+          git config user.email "actions@github.com"
+          git add dashboard_payload.json weekly_signal_report.md data/
+          if [ -f signal_history.csv ]; then
+            git add signal_history.csv
+          fi
+          git diff --staged --quiet || git commit -m "chore: update commodity-bond signals ($(date -u +'%Y-%m-%d'))"
+          git push

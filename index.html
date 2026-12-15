@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Commodity-to-Fixed-Income Signal Engine | 大宗商品—债市交易信号中枢</title>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #111a2e; --panel-2: #17233c; --border: #243554;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e;
+    --red: #ef4444; --amber: #f59e0b; --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding: 18px; }
+  .wrap { max-width: 1380px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; background: linear-gradient(135deg, #101b33, #172645); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; }
+  h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.3px; }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+  .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; background: #1e293b; border: 1px solid var(--border); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .dot.offline { background: var(--amber); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600; transition: 0.15s; }
+  button:hover { border-color: var(--accent); color: #fff; }
+  button.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+  .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi-lbl { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+  .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .grid-main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 960px) { .grid-main { grid-template-columns: 1fr; } }
+  h2 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .slider-row { display: grid; grid-template-columns: 190px 1fr 56px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.82rem; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; }
+  .b-green { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+  .b-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+  .b-amber { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(255,255,255,0.02); }
+  .kill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .kill-box { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); }
+  .kill-box.triggered { border-color: var(--red); background: rgba(239,68,68,0.1); }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); align-items: center; justify-content: center; z-index: 50; }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; width: min(640px, 92vw); }
+  textarea { width: 100%; height: 220px; background: #070c17; color: #cbd5e1; border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: monospace; font-size: 0.78rem; margin: 10px 0; }
+  svg { width: 100%; height: auto; display: block; }
+  .anchor-strip { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  .anchor-strip strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>COMMODITY-TO-FIXED-INCOME QUANTAMENTAL ENGINE <span style="color:var(--accent)">| 大宗商品—债市信号中枢</span></h1>
+      <div class="sub">
+        <span id="livePill" class="status-pill"><span id="liveDot" class="dot offline"></span><span id="liveText">Checking live dashboard_payload.json...</span></span>
+        <span style="margin-left:10px" id="asOfLabel">As-Of: —</span>
+      </div>
+      <div class="anchor-strip" id="anchorStrip"></div>
+    </div>
+    <div class="btn-row">
+      <button onclick="applyPreset('stagflation')">Stagflation Shock</button>
+      <button onclick="applyPreset('reflation')">Demand Reflation</button>
+      <button onclick="applyPreset('deflation')">Sync Deflation</button>
+      <button onclick="applyPreset('goldilocks')">Goldilocks Carry</button>
+      <button class="primary" onclick="openImport()">Import JSON</button>
+      <button onclick="exportJson()">Export JSON</button>
+    </div>
+  </header>
+
+  <div class="grid-kpi">
+    <div class="card">
+      <div class="kpi-lbl">Demand Impulse (I_Demand)</div>
+      <div class="kpi-val" id="kpiDem">0.00σ</div>
+      <div class="kpi-sub">BDI (40%) + Cu/Au (35%) + 3-2-1 Crack (25%)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-lbl">Cost-Push Impulse (I_CostPush)</div>
+      <div class="kpi-val" id="kpiCost">0.00σ</div>
+      <div class="kpi-sub">Crude (35%) + RBOB/Freight (40%) + Ag/Pork (25%)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-lbl">Active Macro Regime | 宏观象限</div>
+      <div class="kpi-val" style="font-size:1.05rem" id="kpiRegime">—</div>
+      <div class="kpi-sub" id="kpiRegimeZh">—</div>
+    </div>
+    <div class="card">
+      <div class="kpi-lbl">Dual-Gate & Conviction</div>
+      <div class="kpi-val" style="font-size:1.05rem" id="kpiConviction">—</div>
+      <div class="kpi-sub" id="kpiGateSub">Gate: |Z| ≥ 1.25σ for ≥ 10 trading days</div>
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <div class="card">
+      <h2>2D Macro Regime Map (±3σ) <span style="font-size:0.75rem;color:var(--muted)">Dashed Box = ±1.25σ Noise Band</span></h2>
+      <svg id="regimeSvg" viewBox="0 0 460 320"></svg>
+    </div>
+    <div class="card">
+      <h2>Physical Telemetry Controls (3Y Z-Scores) <span style="font-size:0.75rem;color:var(--muted)">Interactive Stress-Test</span></h2>
+      <div id="slidersBox"></div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.78rem;">
+        <label>Persistence (Days): <input id="inPersist" type="number" value="12" style="width:60px;background:#070c17;color:#fff;border:1px solid var(--border);padding:3px 6px;border-radius:4px;" oninput="recalc()"></label>
+        <label>Crude 1M-6M ($): <input id="inSpread" type="number" step="0.1" value="3.35" style="width:66px;background:#070c17;color:#fff;border:1px solid var(--border);padding:3px 6px;border-radius:4px;" oninput="recalc()"></label>
+        <label>China Sow YoY (%): <input id="inSow" type="number" step="0.1" value="1.8" style="width:60px;background:#070c17;color:#fff;border:1px solid var(--border);padding:3px 6px;border-radius:4px;" oninput="recalc()"></label>
+        <label>HY OAS 1M Δ (bps): <input id="inHy" type="number" step="5" value="18" style="width:60px;background:#070c17;color:#fff;border:1px solid var(--border);padding:3px 6px;border-radius:4px;" oninput="recalc()"></label>
+        <label>Supercore YoY (%): <input id="inSuper" type="number" step="0.1" value="3.7" style="width:60px;background:#070c17;color:#fff;border:1px solid var(--border);padding:3px 6px;border-radius:4px;" oninput="recalc()"></label>
+        <label><input id="inSov" type="checkbox" onchange="recalc()"> Sovereign Intervention (SPR/Pork)</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>Horizon-Segmented Fixed-Income Trade Matrix (T1–T4) <span style="font-size:0.75rem;color:var(--muted)">分时间段债市交易指引</span></h2>
+    <table>
+      <thead>
+        <tr><th style="width:15%">Horizon</th><th style="width:15%">Lead-Lag</th><th style="width:22%">Primary Drivers</th><th style="width:28%">Live Desk Signal</th><th style="width:20%">Expressible Trade</th></tr>
+      </thead>
+      <tbody id="tradeBody"></tbody>
+    </table>
+  </div>
+
+  <div class="grid-main">
+    <div class="card">
+      <h2>Flat-Price CPI YoY Base-Effect Simulator <span class="btn-row"><button onclick="setShock(-0.15)">-15%</button><button onclick="setShock(0)">Flat (0%)</button><button onclick="setShock(0.15)">+15%</button></span></h2>
+      <table>
+        <thead><tr><th>Series</th><th>Sim Spot</th><th>Current YoY</th><th>+1M YoY</th><th>+3M YoY</th><th>+6M YoY</th></tr></thead>
+        <tbody id="baseBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Kill Criteria Circuit Breakers <span style="font-size:0.75rem;color:var(--muted)">强制证伪红线</span></h2>
+      <div class="kill-grid" id="killGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="importModal">
+  <div class="modal">
+    <h2>Import dashboard_payload.json</h2>
+    <p class="sub">Paste the JSON generated by <code>python commodity_bond_engine.py</code> below to load fresh FRED/Yahoo/Physical telemetry.</p>
+    <textarea id="jsonInput" placeholder='{"as_of_date": "...", "components": {...}}'></textarea>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button onclick="closeImport()">Cancel</button>
+      <button class="primary" onclick="applyImportedJson()">Load Payload</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_PAYLOAD = {
+  as_of_date: "2026-12-12",
+  generated_utc: "Built-In Baseline",
+  source_mode: "LOCAL_FALLBACK",
+  components: { z_bdi: -0.69, z_copper_gold: -1.05, z_crack: -0.27, z_crude: 1.32, z_rbob: 1.25, z_freight: 1.51, z_grains: 1.26, z_pork: -0.71 },
+  gates: { persistence_days: 12, crude_1m_6m_spread: 3.35, china_sow_yoy_pct: 1.8, hy_oas_1m_chg_bps: 18, supercore_yoy_pct: 3.7, sovereign_intervention: false },
+  bond_anchors: { ust_2y: 4.18, ust_10y: 4.42, ust_30y: 4.65, bei_5y: 2.38, bei_10y: 2.34, fwd_5y5y: 2.30, hy_oas_level: 3.25 },
+  base_effect_sim: {
+    brent: { spot: 86.50, base_0m: 74.50, base_1m: 72.00, base_3m: 79.50, base_6m: 82.00 },
+    rbob: { spot: 2.68, base_0m: 2.25, base_1m: 2.18, base_3m: 2.52, base_6m: 2.48 },
+    grains: { spot: 114.00, base_0m: 104.00, base_1m: 101.50, base_3m: 108.00, base_6m: 106.50 },
+    hog: { spot: 14.70, base_0m: 16.80, base_1m: 17.20, base_3m: 15.90, base_6m: 15.50 }
+  }
+};
+
+const SLIDER_META = [
+  ["z_bdi", "BDI Dry Bulk (Demand 40%)"],
+  ["z_copper_gold", "Copper/Gold Ratio (Demand 35%)"],
+  ["z_crack", "3-2-1 Crack Spread (Demand 25%)"],
+  ["z_crude", "Brent/WTI Crude (Cost 35%)"],
+  ["z_rbob", "RBOB Gasoline (Cost 20%)"],
+  ["z_freight", "WCI/SCFI Container (Cost 20%)"],
+  ["z_grains", "CBOT Corn+Soy (Cost 15%)"],
+  ["z_pork", "China/US Hog (Cost 10%)"]
+];
+
+let state = structuredClone(DEFAULT_PAYLOAD);
+let shockPct = 0;
+
+function renderSliders() {
+  const box = document.getElementById("slidersBox");
+  box.innerHTML = SLIDER_META.map(([k, lbl]) => `
+    <div class="slider-row">
+      <span>${lbl}</span>
+      <input type="range" min="-3" max="3" step="0.05" id="sl_${k}" value="${state.components[k]}" oninput="onSlide('${k}', this.value)">
+      <span class="mono" id="val_${k}">${Number(state.components[k]).toFixed(2)}σ</span>
+    </div>
+  `).join("");
+  document.getElementById("inPersist").value = state.gates.persistence_days;
+  document.getElementById("inSpread").value = state.gates.crude_1m_6m_spread;
+  document.getElementById("inSow").value = state.gates.china_sow_yoy_pct;
+  document.getElementById("inHy").value = state.gates.hy_oas_1m_chg_bps;
+  document.getElementById("inSuper").value = state.gates.supercore_yoy_pct;
+  document.getElementById("inSov").checked = !!state.gates.sovereign_intervention;
+}
+
+function onSlide(k, v) {
+  state.components[k] = parseFloat(v);
+  document.getElementById(`val_${k}`).textContent = `${parseFloat(v).toFixed(2)}σ`;
+  recalc();
+}
+
+function setShock(pct) { shockPct = pct; renderBaseSim(); }
+
+function renderBaseSim() {
+  const names = { brent: "Brent Crude ($/bbl)", rbob: "RBOB Gas ($/gal)", grains: "Grain Basket (Idx)", hog: "China Hog (CNY/kg)" };
+  const rows = Object.entries(state.base_effect_sim).map(([k, d]) => {
+    const sim = d.spot * (1 + shockPct);
+    const fmt = (b) => {
+      const p = ((sim / b) - 1) * 100;
+      const col = p > 5 ? "#f87171" : (p < -5 ? "#4ade80" : "#cbd5e1");
+      return `<span style="color:${col};font-weight:700">${p >= 0 ? "+" : ""}${p.toFixed(1)}%</span>`;
+    };
+    return `<tr><td>${names[k] || k}</td><td class="mono">${sim.toFixed(2)}</td><td class="mono">${fmt(d.base_0m)}</td><td class="mono">${fmt(d.base_1m)}</td><td class="mono">${fmt(d.base_3m)}</td><td class="mono">${fmt(d.base_6m)}</td></tr>`;
+  });
+  document.getElementById("baseBody").innerHTML = rows.join("");
+}
+
+function drawQuadrant(dem, cost) {
+  const svg = document.getElementById("regimeSvg");
+  const W = 460, H = 320, pad = 34;
+  const xMap = v => pad + ((Math.max(-3, Math.min(3, v)) + 3) / 6) * (W - 2 * pad);
+  const yMap = v => H - pad - ((Math.max(-3, Math.min(3, v)) + 3) / 6) * (H - 2 * pad);
+  const cx = xMap(0), cy = yMap(0);
+  const bx1 = xMap(-1.25), bx2 = xMap(1.25), by1 = yMap(1.25), by2 = yMap(-1.25);
+  const px = xMap(dem), py = yMap(cost);
+
+  svg.innerHTML = `
+    <rect x="${pad}" y="${pad}" width="${cx-pad}" height="${cy-pad}" fill="rgba(239,68,68,0.08)" />
+    <rect x="${cx}" y="${pad}" width="${W-pad-cx}" height="${cy-pad}" fill="rgba(245,158,11,0.08)" />
+    <rect x="${pad}" y="${cy}" width="${cx-pad}" height="${H-pad-cy}" fill="rgba(56,189,248,0.08)" />
+    <rect x="${cx}" y="${cy}" width="${W-pad-cx}" height="${H-pad-cy}" fill="rgba(34,197,94,0.08)" />
+    <rect x="${bx1}" y="${by1}" width="${bx2-bx1}" height="${by2-by1}" fill="none" stroke="#64748b" stroke-dasharray="4 4" />
+    <line x1="${pad}" y1="${cy}" x2="${W-pad}" y2="${cy}" stroke="#475569" />
+    <line x1="${cx}" y1="${pad}" x2="${cx}" y2="${H-pad}" stroke="#475569" />
+    <text x="${pad+6}" y="${pad+14}" fill="#f87171" font-size="10" font-weight="700">COST-PUSH STAGFLATION (滞胀)</text>
+    <text x="${W-pad-6}" y="${pad+14}" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="700">DEMAND REFLATION (再通胀)</text>
+    <text x="${pad+6}" y="${H-pad-6}" fill="#38bdf8" font-size="10" font-weight="700">SYNC DEFLATION (通缩衰退)</text>
+    <text x="${W-pad-6}" y="${H-pad-6}" text-anchor="end" fill="#4ade80" font-size="10" font-weight="700">GOLDILOCKS CARRY (温和增长)</text>
+    <text x="${cx}" y="${H-8}" text-anchor="middle" fill="#94a3b8" font-size="10">Demand Impulse (I_Demand: -3σ to +3σ)</text>
+    <text x="12" y="${cy}" text-anchor="middle" fill="#94a3b8" font-size="10" transform="rotate(-90 12 ${cy})">Cost-Push (I_CostPush)</text>
+    <circle cx="${px}" cy="${py}" r="11" fill="rgba(56,189,248,0.22)" />
+    <circle cx="${px}" cy="${py}" r="5.5" fill="#38bdf8" stroke="#fff" stroke-width="1.5" />
+    <text x="${px+10}" y="${py-8}" fill="#fff" font-size="11" font-weight="700">(${dem.toFixed(2)}σ, ${cost.toFixed(2)}σ)</text>
+  `;
+}
+
+function recalc() {
+  state.gates.persistence_days = parseFloat(document.getElementById("inPersist").value) || 0;
+  state.gates.crude_1m_6m_spread = parseFloat(document.getElementById("inSpread").value) || 0;
+  state.gates.china_sow_yoy_pct = parseFloat(document.getElementById("inSow").value) || 0;
+  state.gates.hy_oas_1m_chg_bps = parseFloat(document.getElementById("inHy").value) || 0;
+  state.gates.supercore_yoy_pct = parseFloat(document.getElementById("inSuper").value) || 0;
+  state.gates.sovereign_intervention = document.getElementById("inSov").checked;
+
+  const c = state.components, g = state.gates;
+  const dem = 0.40*c.z_bdi + 0.35*c.z_copper_gold + 0.25*c.z_crack;
+  const cost = 0.35*c.z_crude + 0.20*c.z_rbob + 0.20*c.z_freight + 0.15*c.z_grains + 0.10*c.z_pork;
+
+  document.getElementById("kpiDem").textContent = `${dem >= 0 ? "+" : ""}${dem.toFixed(2)}σ`;
+  document.getElementById("kpiCost").textContent = `${cost >= 0 ? "+" : ""}${cost.toFixed(2)}σ`;
+
+  let regEn = "Neutral Carry Regime", regZh = "中性票息震荡区间", curve = "Harvest Carry & T1 Pre-CPI Only";
+  if (dem >= 0.5 && cost >= 0.5) { regEn = "Demand-Pull Reflation"; regZh = "需求拉动型再通胀"; curve = "Bear Flattener (2s10s) + Long TIPS + Overweight HY"; }
+  else if (cost >= 0.5 && dem < 0.5) { regEn = "Cost-Push Stagflation"; regZh = "供给冲击型滞胀"; curve = "Bear Steepener (5s30s) + Cut 10Y-30Y Nominal + Long TIPS"; }
+  else if (dem <= -0.5 && cost <= -0.5) { regEn = "Synchronized Deflation"; regZh = "总需求萎缩与通缩回落"; curve = "Bull Steepener + Long 10Y/30Y UST & CGB + Short HY Energy"; }
+  else if (dem >= 0.5 && cost <= -0.5) { regEn = "Goldilocks Disinflation"; regZh = "温和增长与商品通缩"; curve = "5Y Belly Carry + Tighter Credit + Short Front Breakevens"; }
+
+  const kills = [
+    { name: "1. Credit / Liquidity Crisis", rule: "HY OAS 1M Δ ≥ +75 bps", hit: g.hy_oas_1m_chg_bps >= 75, act: "Flight-to-Quality overrides inflation; buy sovereign duration." },
+    { name: "2. Sovereign Intervention", rule: "SPR / Pork Reserve / Export Ban", hit: g.sovereign_intervention, act: "Administrative break in pass-through; neutralize signal." },
+    { name: "3. Supercore Decoupling", rule: "Supercore ≥ 4.0% while Cost < -0.5σ", hit: (g.supercore_yoy_pct >= 4.0 && cost < -0.5), act: "Sticky wages box Fed in; do NOT aggressively long 2Y UST." },
+    { name: "4. Contango Rejection", rule: "Cost ≥ +1.25σ & Crude Spread < $0", hit: (cost >= 1.25 && g.crude_1m_6m_spread < 0), act: "No physical tightness; fade bond sell-off." }
+  ];
+  const anyKill = kills.some(k => k.hit);
+  const dualGate = Math.max(Math.abs(dem), Math.abs(cost)) >= 1.25 && g.persistence_days >= 10;
+
+  document.getElementById("kpiRegime").textContent = regEn;
+  document.getElementById("kpiRegimeZh").textContent = regZh;
+  document.getElementById("kpiConviction").innerHTML = anyKill
+    ? `<span class="badge b-red">OVERRIDDEN (KILL ACTIVE)</span>`
+    : (dualGate ? `<span class="badge b-green">HIGH CONVICTION (${g.persistence_days}d)</span>` : `<span class="badge b-amber">TACTICAL / WATCHLIST (${g.persistence_days}d)</span>`);
+
+  document.getElementById("killGrid").innerHTML = kills.map(k => `
+    <div class="kill-box ${k.hit ? "triggered" : ""}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong style="font-size:0.8rem">${k.name}</strong>
+        <span class="badge ${k.hit ? "b-red" : "b-green"}">${k.hit ? "TRIGGERED" : "CLEAR"}</span>
+      </div>
+      <div style="font-size:0.74rem;color:var(--muted)">${k.rule}</div>
+      <div style="font-size:0.74rem;margin-top:4px;color:${k.hit ? "#fca5a5" : "#cbd5e1"}">${k.act}</div>
+    </div>
+  `).join("");
+
+  const rbob1m = ((state.base_effect_sim.rbob.spot / state.base_effect_sim.rbob.base_1m) - 1) * 100;
+  const t1Sig = anyKill ? "NEUTRAL (Kill Override)" : (rbob1m > 10 ? `LONG 2Y TIPS Breakevens (RBOB +1M YoY +${rbob1m.toFixed(1)}%)` : (rbob1m < -10 ? `SHORT 2Y TIPS Breakevens (Base Drag ${rbob1m.toFixed(1)}%)` : "NEUTRAL — Trade Carry"));
+  const t2Sig = anyKill ? "OVERRIDE — Wait for Clarity" : (cost >= 1.25 && g.crude_1m_6m_spread > 0 ? "PAY Front-End Rates / Short 2Y UST (Sticky Goods Pass-Through)" : (cost <= -1.25 ? "RECEIVE 2Y UST / Long SOFR Futures" : "NEUTRAL — Monitor WCI Freight Z"));
+  const t3Sig = anyKill ? "FLIGHT TO QUALITY — Long UST Belly / Short HY" : curve;
+  const t4Sig = g.china_sow_yoy_pct > 1 ? `LONG 10Y/30Y CGB (Sow YoY +${g.china_sow_yoy_pct}% caps CPI 8–12M out)` : (g.china_sow_yoy_pct < -3 ? `CAUTIOUS 30Y CGB (Sow YoY ${g.china_sow_yoy_pct}% -> Hog Reflation)` : `NEUTRAL CGB Duration (Balanced Sow YoY ${g.china_sow_yoy_pct}%)`);
+
+  document.getElementById("tradeBody").innerHTML = [
+    ["T1: Pre-CPI (2–6W)", "2–4 Weeks", "RBOB Gas, Brent Spot, China Hog", t1Sig, "2Y TIPS Breakevens / CPI Swaps"],
+    ["T2: Policy Path (1–3M)", "1–2 Quarters", "WCI/SCFI Freight, Crude Spread, Crack", t2Sig, "SOFR Futures / 2Y UST / 2s10s"],
+    ["T3: Curve & Credit (3–9M)", "3–9 Months", "BDI, Cu/Au, CBOT Corn & Soy", t3Sig, "UST 5s30s / HY Energy / EM RV"],
+    ["T4: China CGB (6–12M)", "8–12 Months", "China Breeding Sow YoY, Hog-Grain", t4Sig, "10Y/30Y CGB Futures (T / TL)"]
+  ].map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td style="color:#fff;font-weight:600">${r[3]}</td><td style="color:var(--accent)">${r[4]}</td></tr>`).join("");
+
+  const a = state.bond_anchors;
+  document.getElementById("anchorStrip").innerHTML = `
+    <span>UST 2Y: <strong>${a.ust_2y}%</strong></span>
+    <span>10Y: <strong>${a.ust_10y}%</strong></span>
+    <span>2s10s: <strong>${((a.ust_10y - a.ust_2y)*100).toFixed(0)} bps</strong></span>
+    <span>5Y BEI: <strong>${a.bei_5y}%</strong></span>
+    <span>5Y5Y Fwd: <strong>${a.fwd_5y5y}%</strong></span>
+    <span>HY OAS: <strong>${a.hy_oas_level}%</strong></span>
+  `;
+
+  drawQuadrant(dem, cost);
+  renderBaseSim();
+}
+
+function applyPreset(name) {
+  const presets = {
+    stagflation: { c: { z_bdi: -0.7, z_copper_gold: -1.1, z_crack: -0.3, z_crude: 1.5, z_rbob: 1.4, z_freight: 1.8, z_grains: 1.3, z_pork: -0.5 }, g: { persistence_days: 14, crude_1m_6m_spread: 3.4, hy_oas_1m_chg_bps: 22 } },
+    reflation:   { c: { z_bdi: 1.5, z_copper_gold: 1.4, z_crack: 1.2, z_crude: 1.3, z_rbob: 1.2, z_freight: 0.9, z_grains: 1.0, z_pork: 0.8 }, g: { persistence_days: 15, crude_1m_6m_spread: 2.8, hy_oas_1m_chg_bps: -15 } },
+    deflation:   { c: { z_bdi: -1.6, z_copper_gold: -1.5, z_crack: -1.3, z_crude: -1.5, z_rbob: -1.4, z_freight: -1.1, z_grains: -1.2, z_pork: -1.0 }, g: { persistence_days: 12, crude_1m_6m_spread: -1.2, hy_oas_1m_chg_bps: 45 } },
+    goldilocks:  { c: { z_bdi: 1.1, z_copper_gold: 1.0, z_crack: 0.8, z_crude: -0.9, z_rbob: -0.8, z_freight: -0.7, z_grains: -0.6, z_pork: -0.5 }, g: { persistence_days: 11, crude_1m_6m_spread: 0.5, hy_oas_1m_chg_bps: -10 } }
+  };
+  Object.assign(state.components, presets[name].c);
+  Object.assign(state.gates, presets[name].g);
+  renderSliders();
+  recalc();
+}
+
+function openImport() { document.getElementById("importModal").style.display = "flex"; }
+function closeImport() { document.getElementById("importModal").style.display = "none"; }
+function applyImportedJson() {
+  try {
+    const parsed = JSON.parse(document.getElementById("jsonInput").value);
+    state = { ...state, ...parsed, components: { ...state.components, ...(parsed.components || {}) }, gates: { ...state.gates, ...(parsed.gates || {}) }, bond_anchors: { ...state.bond_anchors, ...(parsed.bond_anchors || {}) }, base_effect_sim: { ...state.base_effect_sim, ...(parsed.base_effect_sim || {}) } };
+    document.getElementById("asOfLabel").textContent = `As-Of: ${state.as_of_date} (${state.generated_utc || "Imported"})`;
+    renderSliders();
+    recalc();
+    closeImport();
+  } catch (e) { alert("Invalid JSON: " + e.message); }
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `commodity_bond_snapshot_${state.as_of_date}.json`;
+  a.click();
+}
+
+async function init() {
+  try {
+    const resp = await fetch(`./dashboard_payload.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const liveData = await resp.json();
+    state = { ...DEFAULT_PAYLOAD, ...liveData };
+    document.getElementById("liveDot").classList.remove("offline");
+    document.getElementById("liveText").textContent = `LIVE AUTO-SYNC (${state.source_mode || "JSON"})`;
+  } catch (err) {
+    document.getElementById("liveDot").classList.add("offline");
+    document.getElementById("liveText").textContent = "LOCAL MODE (Host on GitHub Pages for auto-sync, or Import JSON)";
+  }
+  document.getElementById("asOfLabel").textContent = `As-Of: ${state.as_of_date} (${state.generated_utc || ""})`;
+  renderSliders();
+  recalc();
+}
+init();
+</script>
+</body>
+</html>
