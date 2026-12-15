@@ -1,6 +1,6 @@
 # Commodity-to-Fixed-Income Signal System (`commodity-bond-signals`)
 
-An automated **Quantamental Commodity-to-Bond Signal Engine** running serverless on GitHub Actions with a live GitHub Pages interactive dashboard (`index.html`), weekly Monday HTML desk briefings, and silent deduped weekday alert emails.
+An automated **Quantamental Commodity-to-Bond Signal Engine** running serverless on GitHub Actions with a live GitHub Pages interactive dashboard (`index.html`), weekly Tuesday HTML desk briefings, and silent deduped weekday alert emails.
 
 - **Live Dashboard (GitHub Pages):** `https://sonny02.github.io/commodity-bond-signals/`
 - **Framework Reference:** [docs/Framework_Summary.md](docs/Framework_Summary.md)
@@ -40,7 +40,7 @@ An automated **Quantamental Commodity-to-Bond Signal Engine** running serverless
 | Workflow | Schedule | Mode | Outputs & Delivery |
 | :--- | :--- | :--- | :--- |
 | `.github/workflows/daily_signal_update.yml` | Mon–Fri `23:30 UTC` (5:30 PM CT) + push on `manual_physical_inputs.csv` | `--mode daily` (Zero LLM) | Updates `dashboard_payload.json`, `weekly_signal_report.md`, `signal_history.csv`, `data/signal_history.json`; emails **only** on new Kill Criterion, Dual-Gate activation, or Macro Regime flip (deduped via `data/alert_state.json`). |
-| `.github/workflows/monday_bond_report.yml` | Mondays `13:15 UTC` | `--mode weekly` | Generates full HTML desk report in `reports/latest_report.html` + optional Qwen/Gemini synthesis + emails HTML report & attachment. |
+| `.github/workflows/monday_bond_report.yml` | Tuesdays `13:32 UTC` | `--mode weekly` | Generates full HTML desk report in `reports/latest_report.html` + optional Qwen/Gemini synthesis + emails HTML report & attachment. |
 
 ---
 

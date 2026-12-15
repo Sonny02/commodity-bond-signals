@@ -1,9 +1,9 @@
-name: Weekly Monday Commodity-to-Bond Desk Report
+name: Weekly Tuesday Commodity-to-Bond Desk Report
 
 on:
   schedule:
-    # Runs every Monday at 13:15 UTC (15 min after weekly-macro-brief)
-    - cron: '15 13 * * 1'
+    # Runs every Tuesday at 13:32 UTC (15 min after weekly-macro-brief)
+    - cron: '32 13 * * 2'
   workflow_dispatch:
     inputs:
       no_llm:
