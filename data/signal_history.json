@@ -20,6 +20,27 @@
       "hy_oas_level": 3.25,
       "hy_oas_1m_chg_bps": 18.0,
       "crude_1m_6m_spread": 3.35
+    },
+    {
+      "as_of_date": "2026-12-14",
+      "generated_utc": "2026-12-15 03:05 UTC",
+      "source_mode": "LIVE_PIPELINE",
+      "regime_id": "NEUTRAL_CARRY",
+      "regime_label": "Neutral Carry Regime | 中性票息震荡区间",
+      "severity": "GREEN",
+      "i_demand": 0.33,
+      "i_costpush": 0.03,
+      "stagflation_spread": -0.3,
+      "dual_gate_status": "TACTICAL_WATCHLIST",
+      "persistence_days": 0,
+      "active_kills": [],
+      "ust_2y": 4.18,
+      "ust_10y": 4.42,
+      "ust_30y": 4.65,
+      "bei_5y": 2.38,
+      "hy_oas_level": 3.25,
+      "hy_oas_1m_chg_bps": 0.0,
+      "crude_1m_6m_spread": 3.35
     }
   ]
 }

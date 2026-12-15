@@ -1,22 +1,22 @@
 {
-  "as_of_date": "2026-12-15",
-  "generated_utc": "2026-12-15 03:00 UTC",
-  "source_mode": "SAMPLE_BASELINE",
+  "as_of_date": "2026-12-14",
+  "generated_utc": "2026-12-15 03:05 UTC",
+  "source_mode": "LIVE_PIPELINE",
   "components": {
-    "z_bdi": -0.69,
-    "z_copper_gold": -1.05,
-    "z_crack": -0.27,
-    "z_crude": 1.32,
-    "z_rbob": 1.25,
-    "z_freight": 1.51,
-    "z_grains": 1.26,
-    "z_pork": -0.71
+    "z_bdi": 1.19,
+    "z_copper_gold": -0.41,
+    "z_crack": -0.0,
+    "z_crude": 0.38,
+    "z_rbob": -0.13,
+    "z_freight": 0.0,
+    "z_grains": 1.09,
+    "z_pork": -2.37
   },
   "gates": {
-    "persistence_days": 12,
+    "persistence_days": 0,
     "crude_1m_6m_spread": 3.35,
     "china_sow_yoy_pct": 1.8,
-    "hy_oas_1m_chg_bps": 18.0,
+    "hy_oas_1m_chg_bps": 0.0,
     "supercore_yoy_pct": 3.7,
     "sovereign_intervention": false
   },
@@ -31,32 +31,32 @@
   },
   "base_effect_sim": {
     "brent": {
-      "spot": 86.5,
-      "base_0m": 74.5,
-      "base_1m": 72.0,
-      "base_3m": 79.5,
-      "base_6m": 82.0
+      "spot": 84.66,
+      "base_0m": 60.56,
+      "base_1m": 66.52,
+      "base_3m": 103.14,
+      "base_6m": 83.17
     },
     "rbob": {
-      "spot": 2.68,
-      "base_0m": 2.25,
-      "base_1m": 2.18,
-      "base_3m": 2.52,
-      "base_6m": 2.48
+      "spot": 2.35,
+      "base_0m": 1.73,
+      "base_1m": 1.83,
+      "base_3m": 3.04,
+      "base_6m": 2.95
     },
     "grains": {
-      "spot": 114.0,
-      "base_0m": 104.0,
-      "base_1m": 101.5,
-      "base_3m": 108.0,
-      "base_6m": 106.5
+      "spot": 86.34,
+      "base_0m": 79.14,
+      "base_1m": 76.03,
+      "base_3m": 85.67,
+      "base_6m": 78.95
     },
     "hog": {
       "spot": 14.7,
-      "base_0m": 16.8,
-      "base_1m": 17.2,
-      "base_3m": 15.9,
-      "base_6m": 15.5
+      "base_0m": 17.4,
+      "base_1m": 17.4,
+      "base_3m": 17.4,
+      "base_6m": 17.4
     }
   }
 }
