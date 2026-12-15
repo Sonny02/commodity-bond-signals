@@ -21,6 +21,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: commodity-bond-signals-main
+  cancel-in-progress: false
+
 jobs:
   update-signals:
     runs-on: ubuntu-latest
@@ -66,4 +70,5 @@ jobs:
             git add signal_history.csv
           fi
           git diff --staged --quiet || git commit -m "chore: update commodity-bond signals ($(date -u +'%Y-%m-%d'))"
+          git pull --rebase --autostash origin main
           git push

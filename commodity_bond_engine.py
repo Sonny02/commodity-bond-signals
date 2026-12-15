@@ -23,6 +23,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from typing import Any, Optional
 
 from dotenv import load_dotenv
@@ -96,31 +97,37 @@ def _require_pandas_numpy():
     return np, pd
 
 
-def fetch_fred_series(series_id: str, start_date: str):
+def fetch_fred_series(series_id: str, start_date: str, session: Optional[requests.Session] = None):
     _, pd = _require_pandas_numpy()
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start_date}"
-    try:
-        resp = requests.get(
-            url,
-            headers={
-                "User-Agent": "CommodityBondEngine/2.0",
-                "Accept": "text/csv, */*",
-            },
-            timeout=20,
-        )
-        resp.raise_for_status()
-        text = resp.text
-        if not text or "<html" in text[:200].lower():
-            raise ValueError(f"Unexpected non-CSV response from FRED for {series_id}")
-        df = pd.read_csv(io.StringIO(text))
-        date_col, val_col = df.columns[0], df.columns[1]
-        df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
-        df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
-        df = df.dropna(subset=[date_col]).set_index(date_col).sort_index()
-        return df.loc[df.index >= pd.to_datetime(start_date), val_col].dropna()
-    except Exception as exc:
-        print(f"[WARN] FRED fetch failed for {series_id}: {exc}", file=sys.stderr)
-        return pd.Series(dtype=float)
+    sess = session or requests.Session()
+    last_exc: Exception | None = None
+    for attempt in range(2):
+        try:
+            resp = sess.get(
+                url,
+                headers={
+                    "User-Agent": "CommodityBondEngine/2.0 (Personal-Investment-OS)",
+                    "Accept": "text/csv, */*",
+                },
+                timeout=45,
+            )
+            resp.raise_for_status()
+            text = resp.text
+            if not text or "<html" in text[:200].lower():
+                raise ValueError(f"Unexpected non-CSV response from FRED for {series_id}")
+            df = pd.read_csv(io.StringIO(text))
+            date_col, val_col = df.columns[0], df.columns[1]
+            df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
+            df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
+            df = df.dropna(subset=[date_col]).set_index(date_col).sort_index()
+            return df.loc[df.index >= pd.to_datetime(start_date), val_col].dropna()
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(2)
+    print(f"[WARN] FRED fetch failed for {series_id}: {last_exc}", file=sys.stderr)
+    return pd.Series(dtype=float)
 
 
 def fetch_yf_series(tickers: dict[str, str], start_date: str):
@@ -171,10 +178,11 @@ def build_master_dataset(manual_csv_path: str | Path = PROJECT_DIR / "manual_phy
     print(f"[INFO] Ingesting live market feeds since {start_date}...")
 
     fred_frames = {}
-    for name, sid in FRED_SERIES.items():
-        s = fetch_fred_series(sid, start_date)
-        if not s.empty:
-            fred_frames[name] = s
+    with requests.Session() as sess:
+        for name, sid in FRED_SERIES.items():
+            s = fetch_fred_series(sid, start_date, session=sess)
+            if not s.empty:
+                fred_frames[name] = s
     df_fred = pd.DataFrame(fred_frames)
     df_yf = fetch_yf_series(YF_TICKERS, start_date)
     df_manual = load_manual_physicals(manual_csv_path)
